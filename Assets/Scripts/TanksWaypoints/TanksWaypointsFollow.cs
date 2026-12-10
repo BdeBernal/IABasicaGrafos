@@ -13,8 +13,12 @@ public class TanksWaypointsFollow : MonoBehaviour {
     // Obxectivo actual ao que se dirixe (transform do waypoint corrente)
     Transform goal;
 
-    // Array de waypoints (obtido desde o manager)
-    GameObject[] waypoints;
+    [Header("Destinos")]
+    public GameObject heli;
+    public GameObject ruin;
+    public GameObject rock;
+    public GameObject factory;
+    public GameObject oasis;
 
     // Nodo/waypoint actual no que se atopa (GameObject)
     GameObject currentNode;
@@ -46,17 +50,11 @@ public class TanksWaypointsFollow : MonoBehaviour {
         // Nota: neste exemplo aceleramos o tempo para que a simulación vaia máis rápido
         Time.timeScale = 5.0f;
 
-        // Obter array de waypoints do manager
-        waypoints = wpManager.GetComponent<TanksWaypointsManager>().waypoints;
-
         // Obter referencia ao grafo definido no manager
         graph = wpManager.GetComponent<TanksWaypointsManager>().graph;
 
-        // Establecer nodo/waypoint inicial (o primeiro do array)
-        currentNode = waypoints[0];
-
-        // Exemplo de invocación retardada a un destino
-        // Invoke("GotoRuin", 2.0f);
+        //Referencias directas a objetos en lugar de orden de waypoints
+        currentNode = heli;
     }
 
     // =============================================================================
@@ -66,27 +64,34 @@ public class TanksWaypointsFollow : MonoBehaviour {
     // desde o nodo actual ata o destino desexado; logo reinicia o índice para comezar
     // a seguir a ruta dende o principio.
 
-    // Ir ao helicóptero (waypoint 0)
-    public void GotoHeli() {
-        graph.AStar(currentNode, waypoints[0]);
-        currentWP = 0;
+    public void GotoHeli()
+    {
+        GoToDestination(heli);
     }
 
-    // Ir ás ruínas (waypoint 7)
-    public void GotoRuin() {
-        graph.AStar(currentNode, waypoints[7]);
-        currentWP = 0;
+    public void GotoRuin()
+    {
+        GoToDestination(ruin);
     }
 
-    // Ir á rocha (waypoint 1)
-    public void GotoRock() {
-        graph.AStar(currentNode, waypoints[1]);
-        currentWP = 0;
+    public void GotoRock()
+    {
+        GoToDestination(rock);
     }
 
-    // Ir á fábrica (waypoint 4)
-    public void GotoFactory() {
-        graph.AStar(currentNode, waypoints[4]);
+    public void GotoFactory()
+    {
+        GoToDestination(factory);
+    }
+
+    public void GotoOasis()
+    {
+        GoToDestination(oasis);
+    }
+
+    void GoToDestination(GameObject destination)
+    {
+        graph.AStar(currentNode, destination);
         currentWP = 0;
     }
 

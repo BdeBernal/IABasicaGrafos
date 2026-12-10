@@ -39,26 +39,27 @@ public class TanksWaypointsManager : MonoBehaviour {
     public Graph graph = new Graph();
 
     // Ao comezo, enchemos a estrutura de grafo con nodos e arestas definidas no inspector
-    void Start() {
-
-        if (waypoints.Length > 0) {
-
-            foreach (GameObject wp in waypoints) {
-
-                // Engadimos o nodo ao grafo
+    void Start()
+    {
+        // Engadir todos os waypoints ao grafo
+        foreach (GameObject wp in waypoints)
+        {
+            if (wp != null)
                 graph.AddNode(wp);
+        }
 
-                // Percorremos os enlaces e engadimos as arestas correspondentes
-                foreach (Link l in links) {
+        // Engadir as conexións entre waypoints
+        foreach (Link l in links)
+        {
+            if (l.node1 == null || l.node2 == null)
+                continue;
 
-                    // Engadir aresta desde node1 a node2
-                    graph.AddEdge(l.node1, l.node2);
-                    // Se o enlace é bidireccional, engadimos a aresta inversa
-                    if (l.dir == Link.direction.BI) {
+            graph.AddEdge(l.node1, l.node2);
 
-                        graph.AddEdge(l.node2, l.node1);
-                    }
-                }
+            // Se é bidireccional, engadir tamén a conexión inversa
+            if (l.dir == Link.direction.BI)
+            {
+                graph.AddEdge(l.node2, l.node1);
             }
         }
     }

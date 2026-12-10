@@ -1,29 +1,14 @@
-# Descrición
 
-Emprega este arquivo para describir os cambios do teu proxecto.
+# TanksWaypoints
 
-Utiliza o formato en markdown coas marcas básicas que aparcen no seguinte exemplo:
+Se realizaron varias modificaciones en la escena **TanksWaypoints** de Unity para mejorar el sistema de navegación del tanque.
 
-# Título principal
-## Subtítulo
+## Cambios realizados
 
-Texto normal con **negriña** e *cursiva*.
+- **Nuevo waypoint Oasis:** se creó una nueva zona llamada Oasis y se añadió el waypoint `WaypointOasis`, permitiendo que el tanque pueda desplazarse hasta ella mediante un nuevo botón.
 
-- Lista 1
-- Lista 2
+- **Referencias a los objetos:** se modificó `TanksWaypointsFollow.cs` para utilizar referencias directas a los GameObjects (`Heli`, `Ruin`, `Rock`, `Factory` y `Oasis`) en lugar de acceder a los waypoints mediante índices del array. De esta forma, cambiar el orden de los waypoints en el Inspector no modifica los destinos de los botones.
 
-[Ligazón](https://exemplo.com)
+- **Cambio de rutas:** se añadieron nuevas rutas a tener encuenta en el graph.
 
-
-```csharp
-using UnityEngine;
-
-public class OlaMundo : MonoBehaviour
-{
-    void Start()
-    {
-        Debug.Log("Ola, mundo desde C#!");
-    }
-}
-
-```
+- **Nuevo botón:** se añadió el botón `Go to Oasis` al Canvas para enviar el tanque a la nueva zona.
